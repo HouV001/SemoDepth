@@ -270,14 +270,6 @@
         Baseline numbers as reported by TacoDepth. SemoDepth attains the best MAE at every range and the best RMSE@50; TacoDepth retains a slight edge on RMSE@70 (+1.4%) and RMSE@80 (+2.1%).
       </p>
     </div>
-
-    <h2 class="section-title" style="margin-top: 3rem;">Robustness to radar corruption</h2>
-    <div class="figure-block">
-      <img src="assets/robustness_curves.png" alt="Change in MAE@80 on nuScenes under spurious radar returns, dropped returns, and depth noise, for SemoDepth and FusionMamba.">
-      <p class="figure-caption">
-        <b>Change in MAE@80 on nuScenes under radar corruption at test time.</b> (a) Spurious returns added, as a share of the true returns. (b) Share of true returns kept. (c) Gaussian noise on the depth of true returns. FusionMamba&dagger; is our reimplementation of FusionMamba, which shares supervision, loss, recipe, and parameter budget with SemoDepth but fuses radar before the scan. Both models see identical corrupted inputs. With radar removed entirely, SemoDepth loses 3.3% (against 155% for FusionMamba&dagger;) and still beats every published method on nuScenes.
-      </p>
-    </div>
   </div>
 </section>
 
@@ -287,12 +279,6 @@
 <section>
   <div class="container is-max-desktop">
     <h2 class="section-title">Qualitative comparisons</h2>
-    <div class="figure-block" style="margin-bottom: 2rem;">
-      <img src="assets/qualitative_picked.png" alt="Qualitative predictions on nuScenes: RGB, baselines, SemoDepth, accumulated LiDAR ground truth.">
-      <p class="figure-caption">
-        <b>nuScenes.</b> Rows show night, day, and rain. Columns show the RGB input, CaFNet, Li et al., Singh et al., and SemoDepth. Each panel gives the MAE and RMSE of the frame in millimetres against sparse LiDAR within 80&nbsp;m. SemoDepth has the lowest MAE and RMSE on every frame. The largest margin is in rain, with 535&nbsp;mm MAE against 1915&nbsp;mm for the next best baseline.
-      </p>
-    </div>
     <div class="figure-block">
       <img src="assets/qualitative_zju.png" alt="Qualitative predictions on ZJU-4DRadarCam: campus driving scenes.">
       <p class="figure-caption">
