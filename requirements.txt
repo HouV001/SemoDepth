@@ -1,0 +1,9 @@
+torch>=1.13
+torchvision
+numpy
+Pillow
+einops
+pyquaternion
+tensorboard
+tqdm
+pytest
