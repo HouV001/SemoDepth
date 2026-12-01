@@ -143,11 +143,7 @@
     <div class="abstract">
       <p>
         Radar camera depth estimation turns a very sparse but metric radar signal into a dense depth map. Existing methods combine radar and image features outside the sequence operator of the backbone, through concatenation, confidence gating, sparse supervision, or graph based extraction. Mamba variants for multimodal fusion also leave the selection mechanism itself unimodal. We argue that selection is the right place for radar to enter.
-      </p>
-      <p>
         We introduce <strong>Radar-Modulated Selection (RMS)</strong>, which injects radar inside the selective scan of Mamba. Radar adds learned perturbations, initialised at zero, to the step size $\boldsymbol{\Delta}$ and the readout $\mathbf{C}$. The input projection $\mathbf{B}$ and the state matrix $\mathbf{A}$ never see radar. At initialisation the block equals a pretrained image Mamba, so radar gains influence only where it improves accuracy. The construction also couples the two modalities at linear cost and falls back to the image backbone when radar is missing.
-      </p>
-      <p>
         We deploy RMS in a <strong>Multi-View Scan Pyramid (MVSP)</strong> that matches the fusion operator to the reach of radar at each scale. On nuScenes, <strong>SemoDepth</strong> reduces MAE by 34.0%, 29.9%, and 29.9% over the previous best within 50, 70, and 80&nbsp;m. It also has the lowest single frame latency among methods with a public release (26.8&nbsp;ms). A feature blend placed before the scan adds no accuracy on top of RMS, which supports the view that selection inside the scan can replace fusion outside it. When twice as many spurious radar returns as true ones are injected, the MAE@80 of SemoDepth rises by 1.4%, against 33.6% for a Mamba baseline that fuses radar before the scan.
       </p>
     </div>
